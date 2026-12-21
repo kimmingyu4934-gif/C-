@@ -1,173 +1,175 @@
-package ±è¹Î±Ô;
+package ê¹€ë¯¼ê·œ;
 
 import java.util.Scanner;
 
 public class mingyu {
 
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 
-		int person;
-		int menuCount = 0;
-		String h_name;
-		String m_name;
+        int person;
+        int menuCount = 0;
+        String h_name;
+        String m_name;
+        
+        System.out.println("===== Smart Dutch Pay =====");
 
-		System.out.println("===== Smart Dutch Pay =====");
-		System.out.println("´õÄ¡ÆäÀÌ °è»ê±â¸¦ ½ÃÀÛÇÕ´Ï´Ù.");
+        System.out.println("ë”ì¹˜íŽ˜ì´ ê³„ì‚°ê¸°ë¥¼ ì‹œìž‘í•©ë‹ˆë‹¤.");
+        
+        Scanner sc = new Scanner(System.in);
+        while(true)
+        {
+           System.out.print("ì‚¬ëžŒ ì¸ì›ìˆ˜ë¥¼ ìž…ë ¥í•˜ì„¸ìš”.\n>>");
+            person = sc.nextInt();
+            if(person > 0)
+               break;
+            else
+               System.out.println("ìž˜ëª»ìž…ë ¥í•˜ì…¨ìŠµë‹ˆë‹¤. ë‹¤ì‹œ ìž…ë ¥í•˜ì‹­ì‹œì˜¤.");
+        }
+        
+        //int fullPrice =0 ;
+        
+        
+        Menu[] full_menus = new Menu[1000];
 
-		Scanner sc = new Scanner(System.in);
-		while (true) {
-			System.out.print("»ç¶÷ ÀÎ¿ø¼ö¸¦ ÀÔ·ÂÇÏ¼¼¿ä.\n>> ");
-			person = sc.nextInt();
-			if (person > 0)
-				break;
-			else
-				System.out.println("Àß¸øÀÔ·ÂÇÏ¼Ì½À´Ï´Ù. ´Ù½Ã ÀÔ·ÂÇÏ½Ê½Ã¿À.");
-		}
+        Humantype[] humans = new Humantype[person];
+        
 
-		Menu[] full_menus = new Menu[1000];
-		Humantype[] humans = new Humantype[person];
+        for (int i = 0; i < person; i++) {
 
-		for (int i = 0; i < person; i++) {
-			System.out.print((i + 1) + "¹øÂ° ÀÌ¸§À» ÀÔ·ÂÇÏ¼¼¿ä : ");
-			Humantype human = new Humantype();
-			h_name = sc.next();
-			human.setHuman(h_name);
-			humans[i] = human;
-		}
+            System.out.print(i + 1 + "ë²ˆì§¸ ì´ë¦„ì„ ìž…ë ¥í•˜ì„¸ìš” : ");
+            Humantype human = new Humantype();
+            h_name = sc.next();
+            human.setHuman(h_name);
+            humans[i] = human;
+        }
+        
+        for (int i = 0; ; i++) 
+        {
+            System.out.print(i + 1+ "ë²ˆì§¸ ë©”ë‰´ ì´ë¦„ì„ ìž…ë ¥í•˜ì„¸ìš”.(0ì„ ìž…ë ¥í•˜ë©´ ì¢…ë£Œ)\n>>");
+            m_name = sc.next();
+            
+            if (m_name.equals("0"))
+                break;
+            
+            Menu menu = new Menu();
+            while(true)
+            {
+               System.out.print("ë©”ë‰´ ê°€ê²©ì„ ìž…ë ¥í•˜ì„¸ìš”.\n>>");
+                int price = sc.nextInt();
+                menu.setPrice(price);
+                if(menu.getPrice() > 0)
+                   break;
+                else
+                   System.out.println("ìž˜ëª» ìž…ë ¥í•˜ì…¨ìŠµë‹ˆë‹¤. ë‹¤ì‹œ ìž…ë ¥í•˜ì„¸ìš”.");
+            }
+            full_menus[menuCount] = menu; 
+            menuCount++;
+            
+            System.out.println("ëˆ„ê°€ ë¨¹ì—ˆë‚˜ìš”?");
 
-		for (int i = 0;; i++) {
-			System.out.print((i + 1) + "¹øÂ° ¸Þ´º ÀÌ¸§À» ÀÔ·ÂÇÏ¼¼¿ä.(0À» ÀÔ·ÂÇÏ¸é Á¾·á)\n>> ");
-			m_name = sc.next();
+            for (int j = 0; j < person; j++)
+            {
+               System.out.println((j + 1) + ". " + humans[j].getHuman());
+            }
+            
+            System.out.println("ë¨¹ì€ ì‚¬ëžŒ ë²ˆí˜¸ë¥¼ ìž…ë ¥í•˜ì„¸ìš”. (0ì„ ìž…ë ¥í•˜ë©´ ì™„ë£Œ)");
+            int choseCount = 0;
 
-			if (m_name.equals("0"))
-				break;
+            while(true) 
+            {
+                System.out.print(">> ");
+                int input = sc.nextInt();
+                
+                if(input == 0)
+                {
+                   if(choseCount == 0)
+                   {
+                      System.out.println("ìµœì†Œí•œëª…ì€ ê³ ë¥´ì„¸ìš”.");
+                      continue;
+                   }
+                   else
+                       break;
+                } 
 
-			Menu menu = new Menu();
-			menu.setMenuName(m_name);
-
-			while (true) {
-				System.out.print("¸Þ´º °¡°ÝÀ» ÀÔ·ÂÇÏ¼¼¿ä.\n>> ");
-				int price = sc.nextInt();
-				menu.setPrice(price);
-				if (menu.getPrice() > 0)
-					break;
-				else
-					System.out.println("Àß¸ø ÀÔ·ÂÇÏ¼Ì½À´Ï´Ù. ´Ù½Ã ÀÔ·ÂÇÏ¼¼¿ä.");
-			}
-			
-			full_menus[menuCount] = menu;
-			menuCount++;
-
-			System.out.println("´©°¡ ¸Ô¾ú³ª¿ä?");
-			for (int j = 0; j < person; j++) {
-				System.out.println((j + 1) + ". " + humans[j].getHuman());
-			}
-
-			System.out.println("¸ÔÀº »ç¶÷ ¹øÈ£¸¦ ÀÔ·ÂÇÏ¼¼¿ä. (0À» ÀÔ·ÂÇÏ¸é ¿Ï·á)");
-			int choseCount = 0;
-
-			while (true) {
-				System.out.print(">> ");
-				int input = sc.nextInt();
-
-				if (input == 0) {
-					if (choseCount == 0) {
-						System.out.println("ÃÖ¼ÒÇÑ¸íÀº °í¸£¼¼¿ä.");
-						continue;
-					} else {
-						break;
-					}
-				}
-
-				if (input < 1 || input > person) {
-					System.out.println("´Ù½Ã ÀÔ·ÂÇØÁÖ¼¼¿ä.");
-					continue;
-				}
-
-				choseCount++;
-				Humantype human = humans[input - 1];
-				human.setMy_menu(menu);
-			}
-
-			int share_price = menu.getPrice() / choseCount;
-			
-			for (int r = 0; r < person; r++) {
-				Humantype human = humans[r];
-				for (int h = 0; h < human.getMenuCount(); h++) {
-					if (human.getMy_menu(h) == menu) {
-						humans[r].addPrice(share_price);
-					}
-				}
-			}
-		}
-
-		System.out.println("\n===== °è»ê °á°ú =====");
-		for (int i = 0; i < person; i++) {
-			System.out.println(humans[i].getHuman() + " ´Ô ±Ý¾×: " + humans[i].getPrice() + "¿ø");
-		}
-		
-		sc.close();
-	}
+                if(input < 1 && input > person)
+                {
+                   System.out.println("ë‹¤ì‹œìž…ë ¥í•´ì£¼ì„¸ìš”.");
+                   continue;
+                }
+                
+                choseCount++;
+                
+                Humantype human = humans[input-1];
+                human.setMy_menu(menu);
+            }
+        }                        	
+        System.out.println("\n===== ê³„ì‚° ê²°ê³¼ =====");
+        for(int i = 0; i < person; i ++)
+        {
+        	for(int j = 0; j < humans[i].menu_count; j++)
+        	 humans[i].setPrice(humans[i].getPrice() + humans[i].getMy_menu(j).getPrice());
+        }
+       
+        
+    }
 }
 
-class Humantype {
-	private String human;
-	private int price = 0;
-	private Menu[] my_menu = new Menu[100];
-	private int menu_count = 0;
-
-	public String getHuman() {
-		return human;
-	}
-
-	public void addPrice(int share_price) {
-		price += share_price;	
-	}
-
-	public void setHuman(String human) {
-		this.human = human;
-	}
-
-	public int getPrice() {
-		return price;
-	}
-
-	public void setPrice(int price) {
-		this.price = price;
-	}
-
-	public int getMenuCount() {
-		return menu_count;
-	}
-
-	public Menu getMy_menu(int i) {
-		return my_menu[i];
-	}
-
-	public void setMy_menu(Menu menu) {
-		this.my_menu[menu_count] = menu;
-		menu_count++;
-	}
+class Humantype
+{
+   private String human;
+   private int price = 0; 
+   private Menu[] my_menu = new Menu[100];
+   private int menu_count=0;
+   
+   public String getHuman() {
+      return human;
+   }
+   public void setHuman(String human) {
+      this.human = human;
+   }
+   
+   
+   public int getPrice() {
+      return price;
+   }
+   public void setPrice(int price) {
+      this.price = price;
+   }
+   
+   
+   public Menu getMy_menu(int idx) {
+      return my_menu[idx];
+   }
+   public void setMy_menu(Menu menu) {
+      this.my_menu[menu_count] = menu;
+      menu_count++;
+   }
 }
 
-class Menu {
-	private String menuName;
-	private int price;
+class Menu
+{
+   private String menuName;
+   private int price;
+   
+   public int getPrice()
+   {
+      return price;
+   }
+   
+   public void setPrice(int price) 
+   {
+      this.price = price;
+   }
 
-	public int getPrice() {
-		return price;
-	}
+   public String getMenuName() 
+   {
+      return menuName;
+   }
 
-	public void setPrice(int price) {
-		this.price = price;
-	}
-
-	public String getMenuName() {
-		return menuName;
-	}
-
-	public void setMenuName(String menuName) 
-	{
-		this.menuName = menuName;
-	}
+   public void setMenuName(String menuName) 
+   {
+      this.menuName = menuName;
+   }
+   
+   
 }
