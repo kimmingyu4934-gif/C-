@@ -65,7 +65,7 @@ public class 축구구단관리프로그램 {
 	{
 		System.out.println("<<구단 편집>>");
 		for (int i = 0; i < teamcount; i++)
-			System.out.println(i + 1 + ". " + team[i].getName());
+			System.out.println(i + 1 + ". " + getTeam()[i].getName());
 		System.out.println(teamcount + 1 + ". 나가기");
 		System.out.print("편집 할 구단 입력 : ");
 		int chose = sc.nextInt();sc.nextLine();
@@ -75,14 +75,55 @@ public class 축구구단관리프로그램 {
 		team[chose-1].edit();
 	}
 
-	public void 구단삭제() 
+	public void 구단삭제() //3
 	{
-
+		System.out.println("<<구단삭제>>");
+		for(int i = 0; i < teamcount; i++)
+		{
+			System.out.println(i+1 + "." + team[i].getName());
+		}
+		System.out.println(teamcount+1 + ".나가기");
+		System.out.println("삭제 할 코치를 입력하세요.");
+		int chose = sc.nextInt()-1;
+		if(chose == teamcount)
+			return;
+		team[chose].delete();
+		teamcount--;
+		for(int i = chose; i < teamcount; i++)
+		{
+			team[i] = team[i+1];
+		}
+		team[teamcount] = null;
 	}
 
 	public void 구단보기() 
 	{
 		System.out.println("<<구단 보기>>");
+		for(int i = 0; i < teamcount; i++)
+		{
+			System.out.println(i+1 + "." + " " + getTeam()[i].getName());
+		}
+		System.out.println(teamcount+1 + ". 나가기");
+		int chose = sc.nextInt();
+		if (chose == teamcount + 1)
+			return;
+		team[chose - 1].show();
+	}
+
+	public 구단[] getTeam() {
+		return team;
+	}
+
+	public void setTeam(구단[] team) {
+		this.team = team;
+	}
+
+	public int getTeamcount() {
+		return teamcount;
+	}
+
+	public void setTeamcount(int teamcount) {
+		this.teamcount = teamcount;
 	}
 }
 
@@ -90,11 +131,31 @@ class 구단
 {
 	Scanner sc = new Scanner(System.in);
 	String name;
-	String coachname;
-	String playername;
-	선수 player[] = new 선수[100];
+	선수[] player = new 선수[100];
 	int playercount = 0;
+	감독[] coach = new 감독[100];
+	int coachcount = 0;
 
+	
+	
+	public void delete()
+	{
+		name = null;
+		for(int i = 0; i < playercount; i ++)
+		{
+			player[i].delete();
+			player[i] = null;
+		}
+		
+		for(int i = 0; i < coachcount; i ++)
+		{
+			coach[i].delete();
+			coach[i] = null;
+		}
+		
+		player = null;
+		coach = null;
+	}
 	public 구단(String name) 
 	{
 		this.name = name;
@@ -104,13 +165,6 @@ class 구단
 		return name;
 	}
 
-	public String getCoachname() {
-		return coachname;
-	}
-
-	public void setCoachname(String coachname) {
-		this.coachname = coachname;
-	}
 	public void edit() 
 	{
 		boolean flag = true;
@@ -144,14 +198,29 @@ class 구단
 		}
 		
 	}
-
+	
+	
+	
+	public void show()
+	{
+		System.out.println("감독");
+		for(int i = 0; i < coachcount; i++)
+			System.out.println(i+1 + ". " + coach[i].getName() + " 감독");
+		
+		System.out.println("선수");
+		for(int i = 0; i < playercount; i++)
+			System.out.println(i+1 + ". " + player[i].getName() + " 선수");
+	}
 	public void 코치추가() 
 	{
+		System.out.println("<<코치추가>>");
 		System.out.print("코치이름을 입력해주세요 : ");
 		String name = sc.next();
-		setCoachname(name);
-		
-		System.out.println(">" + getCoachname() +"가 추가되었습니다.");
+		System.out.print("코치연봉을 입력해주세요 : ");
+		int income = sc.nextInt();
+		coach[coachcount] = new 감독(name,income);
+		System.out.println(">" + coach[coachcount].getName() +"님이 추가되었습니다.");
+		coachcount++;
 	}
 
 	public void 선수추가() 
@@ -168,12 +237,46 @@ class 구단
 		playercount++;
 	}
 
-	public void 코치삭제() {
-
+	public void 코치삭제() //1
+	{
+		System.out.println("<<코치삭제>>");
+		for(int i = 0; i < coachcount; i++)
+		{
+			System.out.println(i+1 + "." + coach[i].getName());
+		}
+		System.out.println(coachcount+1 + ".나가기");
+		System.out.println("삭제 할 코치를 입력하세요.");
+		int chose = sc.nextInt()-1;
+		if(chose == coachcount)
+			return;
+		coach[chose].delete();
+		coachcount--;
+		for(int i = chose; i < coachcount; i++)
+		{
+			coach[i] = coach[i+1];
+		}
+		coach[coachcount] = null;
 	}
 
-	public void 선수삭제() {
-
+	public void 선수삭제()//2
+	{
+		System.out.println("<<선수삭제>>");
+		for(int i = 0; i < playercount; i++)
+		{
+			System.out.println(i+1 + "." + player[i].getName());
+		}
+		System.out.println(playercount+1 + ".나가기");
+		System.out.println("삭제 할 선수를 입력하세요.");
+		int chose = sc.nextInt()-1;
+		if(chose == playercount)
+			return;
+		player[chose].delete();
+		playercount--;
+		for(int i = chose; i < playercount; i++)
+		{
+			player[i] = player[i+1];
+		}
+		player[playercount] = null;
 	}
 }
 
@@ -193,5 +296,35 @@ class 선수
 	}
 	public int getIncome() {
 		return income;
+	}
+	
+	public void delete()
+	{
+		name = null;
+	}
+}
+
+class 감독
+{
+	String name;
+	int income;
+	
+	public 감독(String name, int income)
+	{
+		this.name = name;
+		this.income = income;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public int getIncome() {
+		return income;
+	}
+	
+	public void delete()
+	{
+		name = null;
 	}
 }
